@@ -3,225 +3,340 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كل عام وأنتِ بخير يا عيوشي — 2027</title>
+  <title>2027 — كل عام وأنتم بخير</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #060916;
-      --bg-mid: #0d1633;
-      --gold: #f5d076;
-      --gold-deep: #b8872c;
-      --rose: #f3b8c8;
-      --glass: rgba(15, 23, 52, 0.72);
-      --border: rgba(245, 208, 118, 0.35);
+      --gold: #f7d57c;
+      --gold-soft: #ffeec2;
+      --rose: #ff9ec4;
+      --cyan: #7be7ff;
+      --ink: #fff8ea;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      font-family: 'Cairo', sans-serif;
-      color: #fff8ea;
-      background: radial-gradient(circle at top, #17275c 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+      font-family: 'Tajawal', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 158, 196, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(123, 231, 255, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(247, 213, 124, 0.16), transparent 50%),
+        linear-gradient(160deg, #040714 0%, #0b132e 52%, #050817 100%);
       overflow-x: hidden;
-      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-    canvas#sky {
+    canvas#scene {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      pointer-events: none;
       z-index: 0;
+    }
+
+    /* زركشة هندسية دوارة في الخلفية */
+    .arabesque {
+      position: fixed;
+      width: min(760px, 125vw);
+      height: min(760px, 125vw);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.22;
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(247, 213, 124, 0.45) 0deg 4deg,
+          transparent 4deg 18deg
+        );
+      -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%, #000 66%, transparent 68%);
+              mask: radial-gradient(circle, transparent 58%, #000 60%, #000 66%, transparent 68%);
+      animation: slowSpin 55s linear infinite;
+    }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 740px;
+      border-radius: 34px;
+      padding: 38px 24px 30px;
+      background: linear-gradient(155deg, rgba(16, 25, 58, 0.78), rgba(7, 11, 27, 0.88));
+      border: 1px solid rgba(247, 213, 124, 0.42);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.65),
+        0 0 60px rgba(247, 213, 124, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      text-align: center;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease;
+    }
+
+    /* إطار زاوية ذهبي */
+    .stage::before, .stage::after {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border-radius: 25px;
+      border: 1px dashed rgba(247, 213, 124, 0.25);
       pointer-events: none;
     }
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 36px 20px 64px;
-    }
-    .hero {
-      text-align: center;
-      padding: 40px 24px;
-      border-radius: 28px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(245, 208, 118, 0.08);
-    }
-    .badge {
-      display: inline-block;
-      padding: 6px 18px;
+
+    .ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 20px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--gold);
-      font-size: 0.9rem;
-      margin-bottom: 16px;
-      background: rgba(245, 208, 118, 0.08);
-    }
-    h1 {
-      font-family: 'Amiri', serif;
-      font-size: clamp(2.1rem, 6vw, 3.4rem);
-      line-height: 1.3;
-      background: linear-gradient(135deg, #fff3c4, var(--gold), var(--rose));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: linear-gradient(90deg, rgba(247, 213, 124, 0.18), rgba(255, 158, 196, 0.16));
+      border: 1px solid rgba(247, 213, 124, 0.45);
+      color: var(--gold-soft);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.3px;
       margin-bottom: 14px;
     }
-    .subtitle {
-      color: #e7dec8;
-      font-size: 1.05rem;
-      line-height: 1.85;
-      max-width: 580px;
-      margin: 0 auto 24px;
+
+    .year-num {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 11vw, 5.2rem);
+      line-height: 0.95;
+      letter-spacing: 6px;
+      background: linear-gradient(120deg, #fff5d1, var(--gold), var(--rose), var(--cyan), var(--gold));
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: auroraText 6s linear infinite;
+      filter: drop-shadow(0 0 24px rgba(247, 213, 124, 0.35));
     }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
+
+    h1 {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: clamp(2.1rem, 6.8vw, 3.3rem);
+      color: var(--gold-soft);
+      margin: 6px 0 14px;
+      text-shadow: 0 6px 26px rgba(247, 213, 124, 0.25);
     }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 24px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.98rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    @keyframes auroraText {
+      to { background-position: 260% center; }
     }
-    button:active { transform: scale(0.97); }
-    .btn-gold {
-      background: linear-gradient(135deg, #f8df9b, var(--gold-deep));
-      color: #161006;
-      box-shadow: 0 10px 25px rgba(245, 208, 118, 0.28);
-    }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--rose);
-      border: 1px solid rgba(243, 184, 200, 0.35);
-    }
-    .section-title {
-      font-family: 'Amiri', serif;
-      font-size: 1.8rem;
-      color: var(--gold);
-      text-align: center;
-      margin: 40px 0 18px;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .wish-card {
-      perspective: 900px;
-      min-height: 185px;
-      cursor: pointer;
-    }
-    .wish-inner {
+
+    .ticker {
       position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 185px;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
+      min-height: 92px;
+      max-width: 560px;
+      margin: 0 auto 14px;
     }
-    .wish-card.flipped .wish-inner { transform: rotateY(180deg); }
-    .wish-face {
+    .quote {
       position: absolute;
       inset: 0;
-      backface-visibility: hidden;
-      border-radius: 22px;
-      padding: 22px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      text-align: center;
-      border: 1px solid var(--border);
-      background: var(--glass);
+      justify-content: center;
+      padding: 0 8px;
+      font-size: 1.12rem;
+      line-height: 1.9;
+      color: #f4efe6;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
     }
-    .wish-back {
-      transform: rotateY(180deg);
-      background: linear-gradient(160deg, rgba(46, 24, 58, 0.88), rgba(14, 24, 58, 0.92));
-      color: #fff6e5;
-      line-height: 1.8;
+    .quote.active {
+      opacity: 1;
+      transform: translateY(0);
     }
-    .footer {
-      text-align: center;
-      margin-top: 44px;
-      color: var(--gold);
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .dot {
+      width: 22px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      position: relative;
+    }
+    .dot.active::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      animation: fillDot 4.6s linear forwards;
+    }
+    @keyframes fillDot {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .tile {
+      position: relative;
+      padding: 18px 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(247, 213, 124, 0.25);
+      overflow: hidden;
+      animation: bob 5s ease-in-out infinite;
+    }
+    .tile:nth-child(2) { animation-delay: 1.4s; }
+    .tile:nth-child(3) { animation-delay: 2.8s; }
+    .tile::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 245, 210, 0.16) 50%, transparent 58%);
+      animation: sheen 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes sheen {
+      0% { transform: translateX(-35%) translateY(-25%); }
+      100% { transform: translateX(35%) translateY(25%); }
+    }
+    .tile .emo { font-size: 1.85rem; margin-bottom: 6px; }
+    .tile strong { display: block; color: var(--gold); font-size: 1.03rem; margin-bottom: 4px; }
+    .tile p { font-size: 0.9rem; color: #e2e8f8; line-height: 1.6; }
+
+    .share-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .share-btn {
+      border: 1px solid rgba(247, 213, 124, 0.45);
+      background: linear-gradient(135deg, rgba(247, 213, 124, 0.22), rgba(255, 158, 196, 0.14));
+      color: var(--gold-soft);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .share-btn:active { transform: scale(0.97); }
+
+    .sign {
       font-family: 'Amiri', serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
+      color: var(--gold);
+      border-top: 1px solid rgba(247, 213, 124, 0.22);
+      padding-top: 14px;
     }
   </style>
 </head>
 <body>
-  <canvas id="sky"></canvas>
-  <main class="container">
-    <section class="hero">
-      <div class="badge">✨ إهداء خاص لعام 2027م ✨</div>
-      <h1>كل عام وأنتِ بخير يا عيوشي</h1>
-      <p class="subtitle">
-        في كل عام تتجدد طمأنينتي بوجودك؛ عسى عام 2027م أن يكون عام فرحٍ يليق بقلبك، وسكينةٍ تملأ أيامنا، وأحلامٍ نكتبها معاً.
-      </p>
-      <div class="actions">
-        <button class="btn-gold" id="fireworkBtn">🎆 أطلق ألعاباً نارية</button>
-        <button class="btn-ghost" id="soundBtn">🎵 موسيقى هادئة</button>
+  <div class="arabesque" id="arabesque"></div>
+  <canvas id="scene"></canvas>
+
+  <main class="stage" id="stage">
+    <div class="ribbon">✦ إطلالة العام الجديد ✦</div>
+    <div class="year-num">2027</div>
+    <h1>كل عام وأنتم بخير</h1>
+
+    <div class="ticker">
+      <div class="quote active">عامٌ جديد يشرق بنوره؛ عسى أن يحمل لكم سكينةً عميقة، ونجاحاً يتجاوز التوقعات.</div>
+      <div class="quote">في 2027م، نتمناكم محاطين بمن تحبون، وأياماً عامرة بالبشائر والرزق الواسع.</div>
+      <div class="quote">لكل حلمٍ أجلتموه طويلاً: لعلّ هذا العام هو لحظة تحقّقه الأجمل بإذن الله.</div>
+    </div>
+
+    <div class="dots" id="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <section class="grid">
+      <div class="tile">
+        <div class="emo">👑</div>
+        <strong>رفعة وتوفيق</strong>
+        <p>خطوات ثابتة نحو القمة وثمارٌ تليق بتعبكم.</p>
+      </div>
+      <div class="tile">
+        <div class="emo">💫</div>
+        <strong>نور وطمأنينة</strong>
+        <p>قلب مطمئن، وعافية دائمة، وراحة لا تزول.</p>
+      </div>
+      <div class="tile">
+        <div class="emo">🎆</div>
+        <strong>أفراح متجددة</strong>
+        <p>لحظات دافئة وذكريات تبقى في الذاكرة طويلاً.</p>
       </div>
     </section>
 
-    <h2 class="section-title">بطاقات أمنيات — اضغطي لقلبها</h2>
-    <div class="cards">
-      <div class="wish-card" onclick="this.classList.toggle('flipped')">
-        <div class="wish-inner">
-          <div class="wish-face">
-            <div style="font-size:2rem;margin-bottom:8px;">🌙</div>
-            <strong>الأمنية الأولى</strong>
-            <small style="color:#d9cca9;margin-top:6px;">اضغطي للكشف</small>
-          </div>
-          <div class="wish-face wish-back">
-            أن تبقى ضحكتكِ أول ما يضيء صباحنا، وألا يثقل قلبكِ همٌّ أبداً.
-          </div>
-        </div>
-      </div>
-
-      <div class="wish-card" onclick="this.classList.toggle('flipped')">
-        <div class="wish-inner">
-          <div class="wish-face">
-            <div style="font-size:2rem;margin-bottom:8px;">✨</div>
-            <strong>الأمنية الثانية</strong>
-            <small style="color:#d9cca9;margin-top:6px;">اضغطي للكشف</small>
-          </div>
-          <div class="wish-face wish-back">
-            أن يرزقنا الله في 2027م أياماً أوسع، ورحلاتٍ أجمل، وذكرياتٍ لا تُنسى.
-          </div>
-        </div>
-      </div>
-
-      <div class="wish-card" onclick="this.classList.toggle('flipped')">
-        <div class="wish-inner">
-          <div class="wish-face">
-            <div style="font-size:2rem;margin-bottom:8px;">🌹</div>
-            <strong>الأمنية الثالثة</strong>
-            <small style="color:#d9cca9;margin-top:6px;">اضغطي للكشف</small>
-          </div>
-          <div class="wish-face wish-back">
-            أن أظل دائماً سندكِ ومرفأكِ، وتبقين أنتِ أجمل ما في عمري يا عيوشي.
-          </div>
-        </div>
-      </div>
+    <div class="share-row">
+      <button class="share-btn" id="copyLink">🔗 نسخ الرابط للمشاركة</button>
     </div>
 
-    <footer class="footer">بكل الحب — من عدنان 💛</footer>
+    <footer class="sign">مع أطيب التمنيات — عدنان ✦</footer>
   </main>
 
   <script>
-    const canvas = document.getElementById('sky');
+    // تبديل تلقائي للشرائح مع مؤشر التقدم
+    const quotes = document.querySelectorAll('.quote');
+    const dots = document.querySelectorAll('.dot');
+    let idx = 0;
+
+    function showSlide(next) {
+      quotes[idx].classList.remove('active');
+      dots[idx].classList.remove('active');
+      idx = next % quotes.length;
+      void dots[idx].offsetWidth;
+      quotes[idx].classList.add('active');
+      dots[idx].classList.add('active');
+    }
+    setInterval(() => showSlide(idx + 1), 4600);
+
+    // حركة مائلة خفيفة مع الماوس/اللمس
+    const stage = document.getElementById('stage');
+    window.addEventListener('pointermove', (e) => {
+      const rx = ((e.clientY / window.innerHeight) - 0.5) * -5;
+      const ry = ((e.clientX / window.innerWidth) - 0.5) * 6;
+      stage.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+
+    // نسخ الرابط بضغطة واحدة
+    const copyBtn = document.getElementById('copyLink');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        copyBtn.textContent = '✓ تم نسخ الرابط';
+        setTimeout(() => (copyBtn.textContent = '🔗 نسخ الرابط للمشاركة'), 2000);
+      } catch {
+        copyBtn.textContent = 'انسخ الرابط من الشريط';
+      }
+    });
+
+    // سماء حية: نجوم + شهب + ألعاب نارية ذهبية تلقائية
+    const canvas = document.getElementById('scene');
     const ctx = canvas.getContext('2d');
-    let w, h, particles = [], sparks = [];
+    let w, h, sparks = [], meteors = [];
 
     function resize() {
       w = canvas.width = window.innerWidth;
@@ -230,90 +345,86 @@
     window.addEventListener('resize', resize);
     resize();
 
-    const stars = Array.from({ length: 90 }, () => ({
+    const stars = Array.from({ length: 110 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: Math.random() * 1.8 + 0.4,
-      a: Math.random()
+      r: Math.random() * 1.9 + 0.3,
+      p: Math.random() * Math.PI * 2
     }));
 
-    function burst(x = Math.random() * w * 0.8 + w * 0.1, y = Math.random() * h * 0.45 + 60) {
-      const palette = ['#f5d076', '#f3b8c8', '#fff4c2', '#9fd8ff'];
-      for (let i = 0; i < 42; i++) {
-        const angle = (Math.PI * 2 * i) / 42;
-        const speed = Math.random() * 3.5 + 1.2;
+    function spawnFirework() {
+      const x = Math.random() * w * 0.84 + w * 0.08;
+      const y = Math.random() * h * 0.42 + 40;
+      const colors = ['#f7d57c', '#ff9ec4', '#7be7ff', '#fff6d6'];
+      for (let i = 0; i < 44; i++) {
+        const a = (Math.PI * 2 * i) / 44;
+        const sp = Math.random() * 3.6 + 1.1;
         sparks.push({
           x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
           life: 1,
-          color: palette[i % palette.length]
+          c: colors[i % colors.length]
         });
       }
     }
 
-    document.getElementById('fireworkBtn').addEventListener('click', (e) => {
-      burst(w * 0.35, h * 0.32);
-      setTimeout(() => burst(w * 0.68, h * 0.28), 220);
-    });
+    function spawnMeteor() {
+      meteors.push({
+        x: Math.random() * w * 0.9 + w * 0.1,
+        y: Math.random() * h * 0.25,
+        vx: -6.5 - Math.random() * 3,
+        vy: 3.5 + Math.random() * 2,
+        life: 1
+      });
+    }
 
-    let audioCtx, playing = false, timer;
-    document.getElementById('soundBtn').addEventListener('click', function () {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (!playing) {
-        playing = true;
-        this.textContent = '⏸ إيقاف الموسيقى';
-        const notes = [261.63, 329.63, 392.0, 523.25, 392.0];
-        let idx = 0;
-        const playNote = () => {
-          if (!playing) return;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = notes[idx++ % notes.length];
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.25);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.6);
-          osc.connect(gain).connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 1.65);
-          timer = setTimeout(playNote, 900);
-        };
-        playNote();
-      } else {
-        playing = false;
-        clearTimeout(timer);
-        this.textContent = '🎵 موسيقى هادئة';
-      }
-    });
+    spawnFirework();
+    setInterval(spawnFirework, 1850);
+    setInterval(spawnMeteor, 3600);
 
-    function loop() {
+    function draw() {
       ctx.clearRect(0, 0, w, h);
+
       for (const s of stars) {
-        s.a += 0.015;
-        ctx.fillStyle = `rgba(255,244,210,${0.35 + Math.sin(s.a) * 0.35})`;
+        s.p += 0.025;
+        ctx.fillStyle = `rgba(255, 245, 214, ${0.25 + Math.sin(s.p) * 0.4})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        ctx.strokeStyle = `rgba(255, 232, 168, ${m.life})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 5, m.y - m.vy * 5);
+        ctx.stroke();
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.024;
+        if (m.life <= 0) meteors.splice(i, 1);
+      }
+
       for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.04;
-        p.life -= 0.018;
+        p.vy += 0.036;
+        p.life -= 0.016;
         if (p.life <= 0) { sparks.splice(i, 1); continue; }
         ctx.globalAlpha = p.life;
-        ctx.fillStyle = p.color;
+        ctx.fillStyle = p.c;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
-      requestAnimationFrame(loop);
+      requestAnimationFrame(draw);
     }
-    loop();
-    setTimeout(() => burst(w * 0.5, h * 0.26), 600);
+    draw();
   </script>
 </body>
 </html>

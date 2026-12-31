@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 — كل عام وأنتم بخير يا  عيوشي</title>
+  <title>2027 — كل عام وأنتِ نبضي يا عيوشي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --gold: #f7d57c;
-      --gold-soft: #ffeec2;
-      --rose: #ff9ec4;
-      --cyan: #7be7ff;
-      --ink: #fff8ea;
+      --gold: #f8d885;
+      --gold-soft: #fff2cf;
+      --rose: #ff9bc2;
+      --rose-deep: #d95d8c;
+      --ink: #fff7fa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,17 +21,17 @@
       font-family: 'Tajawal', sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 20% 15%, rgba(255, 158, 196, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 20%, rgba(123, 231, 255, 0.14), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(247, 213, 124, 0.16), transparent 50%),
-        linear-gradient(160deg, #040714 0%, #0b132e 52%, #050817 100%);
+        radial-gradient(circle at 18% 18%, rgba(255, 155, 194, 0.22), transparent 44%),
+        radial-gradient(circle at 84% 22%, rgba(248, 216, 133, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(217, 93, 140, 0.18), transparent 52%),
+        linear-gradient(160deg, #0b0614 0%, #1d0d2b 50%, #090612 100%);
       overflow-x: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
-    canvas#scene {
+    canvas#loveSky {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -39,119 +39,115 @@
       pointer-events: none;
       z-index: 0;
     }
-
-    /* زركشة هندسية دوارة في الخلفية */
-    .arabesque {
+    .halo {
       position: fixed;
-      width: min(760px, 125vw);
-      height: min(760px, 125vw);
+      width: min(740px, 125vw);
+      height: min(740px, 125vw);
       border-radius: 50%;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.22;
-      background:
-        repeating-conic-gradient(
-          from 0deg,
-          rgba(247, 213, 124, 0.45) 0deg 4deg,
-          transparent 4deg 18deg
-        );
-      -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%, #000 66%, transparent 68%);
-              mask: radial-gradient(circle, transparent 58%, #000 60%, #000 66%, transparent 68%);
-      animation: slowSpin 55s linear infinite;
+      opacity: 0.24;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(248, 216, 133, 0.48) 0deg 3deg,
+        rgba(255, 155, 194, 0.25) 3deg 6deg,
+        transparent 6deg 18deg
+      );
+      -webkit-mask: radial-gradient(circle, transparent 57%, #000 59%, #000 66%, transparent 68%);
+              mask: radial-gradient(circle, transparent 57%, #000 59%, #000 66%, transparent 68%);
+      animation: haloSpin 58s linear infinite;
     }
-    @keyframes slowSpin { to { transform: rotate(360deg); } }
+    @keyframes haloSpin { to { transform: rotate(360deg); } }
 
-    .stage {
+    .card-shell {
       position: relative;
       z-index: 2;
       width: 100%;
       max-width: 740px;
       border-radius: 34px;
       padding: 38px 24px 30px;
-      background: linear-gradient(155deg, rgba(16, 25, 58, 0.78), rgba(7, 11, 27, 0.88));
-      border: 1px solid rgba(247, 213, 124, 0.42);
+      background: linear-gradient(155deg, rgba(35, 15, 48, 0.8), rgba(13, 7, 22, 0.9));
+      border: 1px solid rgba(255, 180, 210, 0.42);
       box-shadow:
         0 30px 90px rgba(0, 0, 0, 0.65),
-        0 0 60px rgba(247, 213, 124, 0.12),
+        0 0 65px rgba(255, 155, 194, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(16px);
       text-align: center;
       transform-style: preserve-3d;
       transition: transform 0.35s ease;
     }
-
-    /* إطار زاوية ذهبي */
-    .stage::before, .stage::after {
+    .card-shell::before {
       content: "";
       position: absolute;
       inset: 11px;
       border-radius: 25px;
-      border: 1px dashed rgba(247, 213, 124, 0.25);
+      border: 1px dashed rgba(248, 216, 133, 0.28);
       pointer-events: none;
     }
 
-    .ribbon {
+    .tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 7px 20px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(247, 213, 124, 0.18), rgba(255, 158, 196, 0.16));
-      border: 1px solid rgba(247, 213, 124, 0.45);
+      background: linear-gradient(90deg, rgba(255, 155, 194, 0.2), rgba(248, 216, 133, 0.18));
+      border: 1px solid rgba(255, 180, 210, 0.45);
       color: var(--gold-soft);
       font-weight: 700;
       font-size: 0.92rem;
-      letter-spacing: 0.3px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      animation: beat 3.2s ease-in-out infinite;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
 
-    .year-num {
-      font-family: 'Tajawal', sans-serif;
+    .year {
       font-weight: 800;
-      font-size: clamp(3.2rem, 11vw, 5.2rem);
-      line-height: 0.95;
-      letter-spacing: 6px;
-      background: linear-gradient(120deg, #fff5d1, var(--gold), var(--rose), var(--cyan), var(--gold));
-      background-size: 260% auto;
+      font-size: clamp(2.8rem, 9.5vw, 4.4rem);
+      line-height: 1;
+      letter-spacing: 5px;
+      background: linear-gradient(120deg, #fff5d8, var(--rose), var(--gold), var(--rose));
+      background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: auroraText 6s linear infinite;
-      filter: drop-shadow(0 0 24px rgba(247, 213, 124, 0.35));
+      animation: flow 6s linear infinite;
     }
 
     h1 {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: clamp(2.1rem, 6.8vw, 3.3rem);
+      font-size: clamp(2.1rem, 7vw, 3.4rem);
       color: var(--gold-soft);
-      margin: 6px 0 14px;
-      text-shadow: 0 6px 26px rgba(247, 213, 124, 0.25);
+      margin: 8px 0 12px;
+      text-shadow: 0 6px 28px rgba(255, 155, 194, 0.35);
     }
+    @keyframes flow { to { background-position: 250% center; } }
 
-    @keyframes auroraText {
-      to { background-position: 260% center; }
-    }
-
-    .ticker {
+    .poem-box {
       position: relative;
-      min-height: 92px;
+      min-height: 102px;
       max-width: 560px;
       margin: 0 auto 14px;
     }
-    .quote {
+    .poem {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 0 8px;
-      font-size: 1.12rem;
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
       line-height: 1.9;
-      color: #f4efe6;
+      color: #ffeaf2;
       opacity: 0;
       transform: translateY(12px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    .quote.active {
+    .poem.active {
       opacity: 1;
       transform: translateY(0);
     }
@@ -163,7 +159,7 @@
       margin-bottom: 24px;
     }
     .dot {
-      width: 22px;
+      width: 24px;
       height: 5px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.18);
@@ -174,96 +170,76 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, var(--gold), var(--rose));
-      animation: fillDot 4.6s linear forwards;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      animation: fillBar 4.8s linear forwards;
     }
-    @keyframes fillDot {
+    @keyframes fillBar {
       from { transform: translateX(100%); }
       to { transform: translateX(0); }
     }
 
-    .grid {
+    .notes {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
-    .tile {
+    .note {
       position: relative;
       padding: 18px 14px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(247, 213, 124, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 180, 210, 0.28);
       overflow: hidden;
-      animation: bob 5s ease-in-out infinite;
+      animation: drift 5.2s ease-in-out infinite;
     }
-    .tile:nth-child(2) { animation-delay: 1.4s; }
-    .tile:nth-child(3) { animation-delay: 2.8s; }
-    .tile::before {
+    .note:nth-child(2) { animation-delay: 1.5s; }
+    .note:nth-child(3) { animation-delay: 3s; }
+    .note::before {
       content: "";
       position: absolute;
       top: -60%;
       left: -60%;
       width: 220%;
       height: 220%;
-      background: linear-gradient(115deg, transparent 42%, rgba(255, 245, 210, 0.16) 50%, transparent 58%);
-      animation: sheen 5.5s ease-in-out infinite;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 240, 246, 0.16) 50%, transparent 58%);
+      animation: gloss 5.8s ease-in-out infinite;
       pointer-events: none;
     }
-    @keyframes bob {
+    @keyframes drift {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-8px); }
     }
-    @keyframes sheen {
+    @keyframes gloss {
       0% { transform: translateX(-35%) translateY(-25%); }
       100% { transform: translateX(35%) translateY(25%); }
     }
-    .tile .emo { font-size: 1.85rem; margin-bottom: 6px; }
-    .tile strong { display: block; color: var(--gold); font-size: 1.03rem; margin-bottom: 4px; }
-    .tile p { font-size: 0.9rem; color: #e2e8f8; line-height: 1.6; }
+    .note .ic { font-size: 1.85rem; margin-bottom: 6px; }
+    .note strong { display: block; color: var(--gold); font-size: 1.04rem; margin-bottom: 4px; }
+    .note p { font-size: 0.92rem; color: #f6e4ec; line-height: 1.65; }
 
-    .share-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .share-btn {
-      border: 1px solid rgba(247, 213, 124, 0.45);
-      background: linear-gradient(135deg, rgba(247, 213, 124, 0.22), rgba(255, 158, 196, 0.14));
-      color: var(--gold-soft);
-      font-family: 'Tajawal', sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 9px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .share-btn:active { transform: scale(0.97); }
-
-    .sign {
+    .footer {
       font-family: 'Amiri', serif;
-      font-size: 1.4rem;
+      font-size: 1.48rem;
       color: var(--gold);
-      border-top: 1px solid rgba(247, 213, 124, 0.22);
-      padding-top: 14px;
+      border-top: 1px solid rgba(255, 180, 210, 0.24);
+      padding-top: 16px;
     }
   </style>
 </head>
 <body>
-  <div class="arabesque" id="arabesque"></div>
-  <canvas id="scene"></canvas>
+  <div class="halo"></div>
+  <canvas id="loveSky"></canvas>
 
-  <main class="stage" id="stage">
-    <div class="ribbon">✦ إطلالة العام الجديد ✦</div>
-    <div class="year-num">2027</div>
-    <h1>كل عام وانتِ بخير عيوشي</h1>
+  <main class="card-shell" id="shell">
+    <div class="tag">♥ إهداء خاص لقلبي ♥</div>
+    <div class="year">2027</div>
+    <h1>كل عام وأنتِ بخير يا عيوشي</h1>
 
-    <div class="ticker">
-      <div class="quote active">عامٌ جديد يشرق بنوره؛ عسى أن يحمل لكم سكينةً عميقة، ونجاحاً يتجاوز التوقعات.</div>
-      <div class="quote">في 2027م، نتمناكم محاطين بمن تحبون، وأياماً عامرة بالبشائر والرزق الواسع.</div>
-      <div class="quote">لكل حلمٍ أجلتموه طويلاً: لعلّ هذا العام هو لحظة تحقّقه الأجمل بإذن الله.</div>
+    <div class="poem-box">
+      <div class="poem active">يا عيوشي، فيكِ يبدأ جمال أيامي؛ عسى 2027م أن يحمل لقلبكِ فرحاً لا ينتهي.</div>
+      <div class="poem">كل عامٍ وأنتِ سِكني ومرفأي، وأجمل سرٍّ يجعل الحياة أخفّ وأحنّ.</div>
+      <div class="poem">أدعو الله أن يكتب لنا في هذا العام أياماً أصفى، وضحكاتٍ لا تفارق عينيكِ.</div>
     </div>
 
     <div class="dots" id="dots">
@@ -272,71 +248,52 @@
       <span class="dot"></span>
     </div>
 
-    <section class="grid">
-      <div class="tile">
-        <div class="emo">👑</div>
-        <strong>رفعة وتوفيق</strong>
-        <p>خطوات ثابتة نحو القمة وثمارٌ تليق بتعبكم.</p>
+    <section class="notes">
+      <div class="note">
+        <div class="ic">🌹</div>
+        <strong>أمنية لقلبكِ</strong>
+        <p>أن يبقى قلبكِ مطمئناً، ولا يمسّه حزنٌ ما حييتُ.</p>
       </div>
-      <div class="tile">
-        <div class="emo">💫</div>
-        <strong>نور وطمأنينة</strong>
-        <p>قلب مطمئن، وعافية دائمة، وراحة لا تزول.</p>
+      <div class="note">
+        <div class="ic">✨</div>
+        <strong>أمنية لعامنا</strong>
+        <p>أن نكتب في 2027م ذكرياتٍ دافئة تبقى لنا عمراً.</p>
       </div>
-      <div class="tile">
-        <div class="emo">🎆</div>
-        <strong>أفراح متجددة</strong>
-        <p>لحظات دافئة وذكريات تبقى في الذاكرة طويلاً.</p>
+      <div class="note">
+        <div class="ic">💛</div>
+        <strong>وعدي لكِ</strong>
+        <p>أن أظل دائماً سندكِ، وأقرب يدٍ تحفظكِ يا عيوشي.</p>
       </div>
     </section>
 
-    <div class="share-row">
-      <button class="share-btn" id="copyLink">🔗 نسخ الرابط للمشاركة</button>
-    </div>
-
-    <footer class="sign">مع أطيب التمنيات — عدنان ✦</footer>
+    <footer class="footer">بكل الحب — من عدنان ♥</footer>
   </main>
 
   <script>
-    // تبديل تلقائي للشرائح مع مؤشر التقدم
-    const quotes = document.querySelectorAll('.quote');
+    const poems = document.querySelectorAll('.poem');
     const dots = document.querySelectorAll('.dot');
     let idx = 0;
 
-    function showSlide(next) {
-      quotes[idx].classList.remove('active');
+    function nextPoem() {
+      poems[idx].classList.remove('active');
       dots[idx].classList.remove('active');
-      idx = next % quotes.length;
+      idx = (idx + 1) % poems.length;
       void dots[idx].offsetWidth;
-      quotes[idx].classList.add('active');
+      poems[idx].classList.add('active');
       dots[idx].classList.add('active');
     }
-    setInterval(() => showSlide(idx + 1), 4600);
+    setInterval(nextPoem, 4800);
 
-    // حركة مائلة خفيفة مع الماوس/اللمس
-    const stage = document.getElementById('stage');
+    const shell = document.getElementById('shell');
     window.addEventListener('pointermove', (e) => {
       const rx = ((e.clientY / window.innerHeight) - 0.5) * -5;
       const ry = ((e.clientX / window.innerWidth) - 0.5) * 6;
-      stage.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      shell.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
     });
 
-    // نسخ الرابط بضغطة واحدة
-    const copyBtn = document.getElementById('copyLink');
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(location.href);
-        copyBtn.textContent = '✓ تم نسخ الرابط';
-        setTimeout(() => (copyBtn.textContent = '🔗 نسخ الرابط للمشاركة'), 2000);
-      } catch {
-        copyBtn.textContent = 'انسخ الرابط من الشريط';
-      }
-    });
-
-    // سماء حية: نجوم + شهب + ألعاب نارية ذهبية تلقائية
-    const canvas = document.getElementById('scene');
+    const canvas = document.getElementById('loveSky');
     const ctx = canvas.getContext('2d');
-    let w, h, sparks = [], meteors = [];
+    let w, h, petals = [], hearts = [], bursts = [];
 
     function resize() {
       w = canvas.width = window.innerWidth;
@@ -345,86 +302,106 @@
     window.addEventListener('resize', resize);
     resize();
 
-    const stars = Array.from({ length: 110 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.9 + 0.3,
-      p: Math.random() * Math.PI * 2
-    }));
+    for (let i = 0; i < 28; i++) {
+      petals.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 6 + 4,
+        vx: -0.4 - Math.random() * 0.6,
+        vy: 0.7 + Math.random() * 1.1,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.04,
+        color: Math.random() > 0.5 ? 'rgba(255,155,194,0.72)' : 'rgba(248,216,133,0.68)'
+      });
+    }
 
-    function spawnFirework() {
-      const x = Math.random() * w * 0.84 + w * 0.08;
-      const y = Math.random() * h * 0.42 + 40;
-      const colors = ['#f7d57c', '#ff9ec4', '#7be7ff', '#fff6d6'];
-      for (let i = 0; i < 44; i++) {
-        const a = (Math.PI * 2 * i) / 44;
-        const sp = Math.random() * 3.6 + 1.1;
-        sparks.push({
+    function spawnHeartBurst() {
+      const x = Math.random() * w * 0.8 + w * 0.1;
+      const y = Math.random() * h * 0.45 + 50;
+      const palette = ['#ff9bc2', '#f8d885', '#ff6fa5', '#fff2cf'];
+      for (let i = 0; i < 34; i++) {
+        const a = (Math.PI * 2 * i) / 34;
+        const sp = Math.random() * 3.1 + 1;
+        bursts.push({
           x, y,
           vx: Math.cos(a) * sp,
           vy: Math.sin(a) * sp,
           life: 1,
-          c: colors[i % colors.length]
+          c: palette[i % palette.length]
         });
       }
-    }
-
-    function spawnMeteor() {
-      meteors.push({
-        x: Math.random() * w * 0.9 + w * 0.1,
-        y: Math.random() * h * 0.25,
-        vx: -6.5 - Math.random() * 3,
-        vy: 3.5 + Math.random() * 2,
-        life: 1
+      hearts.push({
+        x: Math.random() * w * 0.86 + w * 0.07,
+        y: h + 20,
+        size: Math.random() * 10 + 10,
+        vy: 0.9 + Math.random() * 0.9,
+        alpha: 0.75
       });
     }
 
-    spawnFirework();
-    setInterval(spawnFirework, 1850);
-    setInterval(spawnMeteor, 3600);
+    spawnHeartBurst();
+    setInterval(spawnHeartBurst, 2200);
 
-    function draw() {
+    function drawHeart(x, y, s, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#ff8fb8';
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.35);
+      ctx.bezierCurveTo(-s, -s * 0.4, -s * 0.5, -s * 1.1, 0, -s * 0.45);
+      ctx.bezierCurveTo(s * 0.5, -s * 1.1, s, -s * 0.4, 0, s * 0.35);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function loop() {
       ctx.clearRect(0, 0, w, h);
 
-      for (const s of stars) {
-        s.p += 0.025;
-        ctx.fillStyle = `rgba(255, 245, 214, ${0.25 + Math.sin(s.p) * 0.4})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      for (let i = meteors.length - 1; i >= 0; i--) {
-        const m = meteors[i];
-        ctx.strokeStyle = `rgba(255, 232, 168, ${m.life})`;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(m.x, m.y);
-        ctx.lineTo(m.x - m.vx * 5, m.y - m.vy * 5);
-        ctx.stroke();
-        m.x += m.vx;
-        m.y += m.vy;
-        m.life -= 0.024;
-        if (m.life <= 0) meteors.splice(i, 1);
-      }
-
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const p = sparks[i];
+      for (const p of petals) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.036;
-        p.life -= 0.016;
-        if (p.life <= 0) { sparks.splice(i, 1); continue; }
-        ctx.globalAlpha = p.life;
-        ctx.fillStyle = p.c;
+        p.rot += p.vr;
+        if (p.y > h + 20 || p.x < -20) {
+          p.x = Math.random() * w + 40;
+          p.y = -20;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = hearts.length - 1; i >= 0; i--) {
+        const ht = hearts[i];
+        ht.y -= ht.vy;
+        ht.alpha -= 0.003;
+        drawHeart(ht.x, ht.y, ht.size, Math.max(0, ht.alpha));
+        if (ht.y < -30 || ht.alpha <= 0) hearts.splice(i, 1);
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.03;
+        b.life -= 0.017;
+        if (b.life <= 0) { bursts.splice(i, 1); continue; }
+        ctx.globalAlpha = b.life;
+        ctx.fillStyle = b.c;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 2.3, 0, Math.PI * 2);
         ctx.fill();
       }
+
       ctx.globalAlpha = 1;
-      requestAnimationFrame(draw);
+      requestAnimationFrame(loop);
     }
-    draw();
+    loop();
   </script>
 </body>
 </html>

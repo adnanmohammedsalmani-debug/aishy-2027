@@ -10,9 +10,10 @@
   <style>
     :root {
       --gold: #f8d885;
-      --gold-soft: #fff2cf;
+      --gold-soft: #fff4d6;
       --rose: #ff9bc2;
-      --ink: #fff7fa;
+      --wine: #3b122c;
+      --ink: #fff8fb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -20,10 +21,10 @@
       font-family: 'Tajawal', sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 18% 18%, rgba(255, 155, 194, 0.24), transparent 44%),
-        radial-gradient(circle at 84% 22%, rgba(248, 216, 133, 0.2), transparent 46%),
-        radial-gradient(circle at 50% 88%, rgba(217, 93, 140, 0.2), transparent 52%),
-        linear-gradient(160deg, #0b0614 0%, #1d0d2b 50%, #090612 100%);
+        radial-gradient(circle at 20% 15%, rgba(255, 155, 194, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(248, 216, 133, 0.22), transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(190, 58, 118, 0.25), transparent 55%),
+        linear-gradient(160deg, #0b0512 0%, #240c29 48%, #0c0514 100%);
       overflow-x: hidden;
       display: flex;
       align-items: center;
@@ -40,12 +41,12 @@
     }
     .halo {
       position: fixed;
-      width: min(760px, 128vw);
-      height: min(760px, 128vw);
+      width: min(780px, 130vw);
+      height: min(780px, 130vw);
       border-radius: 50%;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.25;
+      opacity: 0.24;
       background: repeating-conic-gradient(
         from 0deg,
         rgba(248, 216, 133, 0.5) 0deg 3deg,
@@ -54,7 +55,7 @@
       );
       -webkit-mask: radial-gradient(circle, transparent 57%, #000 59%, #000 66%, transparent 68%);
               mask: radial-gradient(circle, transparent 57%, #000 59%, #000 66%, transparent 68%);
-      animation: haloSpin 58s linear infinite;
+      animation: haloSpin 60s linear infinite;
     }
     @keyframes haloSpin { to { transform: rotate(360deg); } }
 
@@ -62,51 +63,36 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 750px;
+      max-width: 760px;
       border-radius: 34px;
       padding: 36px 22px 28px;
-      background: linear-gradient(155deg, rgba(35, 15, 48, 0.84), rgba(13, 7, 22, 0.92));
-      border: 1px solid rgba(255, 180, 210, 0.45);
-      box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.68),
-        0 0 65px rgba(255, 155, 194, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: linear-gradient(160deg, rgba(44, 15, 50, 0.86), rgba(14, 6, 22, 0.94));
+      border: 1px solid rgba(255, 180, 210, 0.48);
+      box-shadow: 0 30px 95px rgba(0, 0, 0, 0.72), 0 0 70px rgba(255, 155, 194, 0.18);
       backdrop-filter: blur(16px);
       text-align: center;
-      transform-style: preserve-3d;
-      transition: transform 0.35s ease;
     }
-    .card-shell::before {
-      content: "";
-      position: absolute;
-      inset: 11px;
-      border-radius: 25px;
-      border: 1px dashed rgba(248, 216, 133, 0.28);
-      pointer-events: none;
-    }
-
     .tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 7px 20px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 155, 194, 0.22), rgba(248, 216, 133, 0.2));
-      border: 1px solid rgba(255, 180, 210, 0.45);
+      background: rgba(255, 155, 194, 0.18);
+      border: 1px solid rgba(255, 180, 210, 0.48);
       color: var(--gold-soft);
       font-weight: 700;
       font-size: 0.92rem;
       margin-bottom: 10px;
-      animation: beat 3.2s ease-in-out infinite;
+      animation: beat 3s ease-in-out infinite;
     }
     @keyframes beat {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+      50% { transform: scale(1.05); }
     }
-
     .year {
       font-weight: 800;
-      font-size: clamp(2.6rem, 9vw, 4.2rem);
+      font-size: clamp(2.7rem, 9vw, 4.3rem);
       line-height: 1;
       letter-spacing: 5px;
       background: linear-gradient(120deg, #fff5d8, var(--rose), var(--gold), var(--rose));
@@ -115,34 +101,32 @@
       -webkit-text-fill-color: transparent;
       animation: flow 6s linear infinite;
     }
-
     h1 {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: clamp(2.1rem, 7vw, 3.35rem);
+      font-size: clamp(2.15rem, 7.2vw, 3.45rem);
       color: var(--gold-soft);
       margin: 8px 0 12px;
-      text-shadow: 0 6px 28px rgba(255, 155, 194, 0.35);
+      text-shadow: 0 6px 30px rgba(255, 155, 194, 0.4);
     }
     @keyframes flow { to { background-position: 250% center; } }
 
     .whisper {
       margin: 0 auto 16px;
-      max-width: 560px;
-      padding: 12px 18px;
-      border-radius: 18px;
-      background: rgba(255, 155, 194, 0.1);
-      border: 1px solid rgba(248, 216, 133, 0.32);
+      max-width: 580px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 155, 194, 0.14), rgba(248, 216, 133, 0.08));
+      border: 1px solid rgba(248, 216, 133, 0.35);
       font-family: 'Amiri', serif;
-      font-size: 1.18rem;
-      color: #ffe8f1;
-      box-shadow: 0 0 28px rgba(255, 155, 194, 0.14);
+      font-size: 1.24rem;
+      line-height: 1.85;
+      color: #fff0f6;
     }
-
     .poem-box {
       position: relative;
       min-height: 98px;
-      max-width: 570px;
-      margin: 0 auto 12px;
+      max-width: 580px;
+      margin: 0 auto 16px;
     }
     .poem {
       position: absolute;
@@ -152,58 +136,29 @@
       justify-content: center;
       padding: 0 8px;
       font-family: 'Amiri', serif;
-      font-size: 1.32rem;
+      font-size: 1.35rem;
       line-height: 1.9;
       color: #ffeaf2;
       opacity: 0;
       transform: translateY(12px);
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    .poem.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .dot {
-      width: 24px;
-      height: 5px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.18);
-      overflow: hidden;
-      position: relative;
-    }
-    .dot.active::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, var(--rose), var(--gold));
-      animation: fillBar 4.8s linear forwards;
-    }
-    @keyframes fillBar {
-      from { transform: translateX(100%); }
-      to { transform: translateX(0); }
-    }
+    .poem.active { opacity: 1; transform: translateY(0); }
 
     .controls {
       display: flex;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 10px;
     }
     .btn {
       cursor: pointer;
       border-radius: 999px;
-      padding: 10px 20px;
+      padding: 11px 22px;
       font-family: 'Tajawal', sans-serif;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       transition: transform 0.2s ease;
     }
     .btn:active { transform: scale(0.96); }
@@ -213,9 +168,15 @@
       color: #1d1106;
     }
     .btn-rose {
-      border: 1px solid rgba(255, 180, 210, 0.45);
-      background: rgba(255, 155, 194, 0.14);
+      border: 1px solid rgba(255, 180, 210, 0.5);
+      background: rgba(255, 155, 194, 0.16);
       color: #ffe8f1;
+    }
+    .audio-status {
+      font-size: 0.86rem;
+      color: #f3cddb;
+      margin-bottom: 20px;
+      min-height: 22px;
     }
 
     .notes {
@@ -250,18 +211,13 @@
       align-items: center;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 180, 210, 0.3);
-      animation: drift 5.2s ease-in-out infinite;
     }
     .wish-back {
       transform: rotateY(180deg);
-      background: linear-gradient(160deg, rgba(72, 24, 68, 0.88), rgba(22, 11, 36, 0.94));
+      background: linear-gradient(160deg, rgba(84, 24, 74, 0.9), rgba(22, 10, 35, 0.95));
       color: #fff6fa;
-      line-height: 1.7;
-      font-size: 0.94rem;
-    }
-    @keyframes drift {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      line-height: 1.75;
+      font-size: 0.95rem;
     }
     .ic { font-size: 1.75rem; margin-bottom: 6px; }
     .wish-face strong { color: var(--gold); font-size: 1.02rem; }
@@ -269,9 +225,9 @@
 
     .footer {
       font-family: 'Amiri', serif;
-      font-size: 1.48rem;
+      font-size: 1.5rem;
       color: var(--gold);
-      border-top: 1px solid rgba(255, 180, 210, 0.24);
+      border-top: 1px solid rgba(255, 180, 210, 0.25);
       padding-top: 15px;
     }
   </style>
@@ -280,13 +236,18 @@
   <div class="halo"></div>
   <canvas id="loveSky"></canvas>
 
-  <main class="card-shell" id="shell">
-    <div class="tag">♥ إهداء خاص لقلبي ♥</div>
+  <!-- ضع ملف music.mp3 بجانب index.html في GitHub لتشغيل الموسيقى الرومانسية الحقيقية -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="./music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="card-shell">
+    <div class="tag">♥ ليلة حب وعام جديد ♥</div>
     <div class="year">2027</div>
-    <h1>كل عام وأنتِ بخير يا عيوشي</h1>
+    <h1>كل عام وأنتِ نبضي يا عيوشي</h1>
 
     <div class="whisper">
-      همسة 2027م: في زحام الأيام، وجودكِ وحده يكفي ليُعيد للعالم هدوءه ودفأه.
+      همسة 2027م: لو خُيّرتُ بين كل أضواء العالم وعينيكِ، لاخترتُ دفء نظرتكِ التي تجعل قلبي في بيته.
     </div>
 
     <div class="poem-box">
@@ -295,16 +256,11 @@
       <div class="poem">أدعو الله أن يكتب لنا في هذا العام أياماً أصفى، وضحكاتٍ لا تفارق عينيكِ.</div>
     </div>
 
-    <div class="dots" id="dots">
-      <span class="dot active"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-    </div>
-
     <div class="controls">
       <button class="btn btn-gold" id="burstBtn">🎆 ألعاب نارية لعيوشي</button>
-      <button class="btn btn-rose" id="musicBtn">🎵 موسيقى هادئة</button>
+      <button class="btn btn-rose" id="musicBtn">🎵 تشغيل الموسيقى الرومانسية</button>
     </div>
+    <div class="audio-status" id="audioStatus">ارفع ملف music.mp3 داخل المستودع لتشغيل المقطوعة تلقائياً.</div>
 
     <section class="notes">
       <div class="wish-card" onclick="this.classList.toggle('flipped')">
@@ -352,23 +308,34 @@
 
   <script>
     const poems = document.querySelectorAll('.poem');
-    const dots = document.querySelectorAll('.dot');
     let idx = 0;
-
     setInterval(() => {
       poems[idx].classList.remove('active');
-      dots[idx].classList.remove('active');
       idx = (idx + 1) % poems.length;
-      void dots[idx].offsetWidth;
       poems[idx].classList.add('active');
-      dots[idx].classList.add('active');
     }, 4800);
 
-    const shell = document.getElementById('shell');
-    window.addEventListener('pointermove', (e) => {
-      const rx = ((e.clientY / window.innerHeight) - 0.5) * -5;
-      const ry = ((e.clientX / window.innerWidth) - 0.5) * 6;
-      shell.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    const audio = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const audioStatus = document.getElementById('audioStatus');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', async () => {
+      if (!isPlaying) {
+        try {
+          await audio.play();
+          isPlaying = true;
+          musicBtn.textContent = '⏸ إيقاف الموسيقى';
+          audioStatus.textContent = 'الموسيقى الرومانسية قيد التشغيل ♥';
+        } catch {
+          audioStatus.textContent = 'لم يتم العثور على music.mp3 — ارفعه بجانب index.html في المستودع.';
+        }
+      } else {
+        audio.pause();
+        isPlaying = false;
+        musicBtn.textContent = '🎵 تشغيل الموسيقى الرومانسية';
+        audioStatus.textContent = 'تم إيقاف الموسيقى مؤقتاً.';
+      }
     });
 
     const canvas = document.getElementById('loveSky');
@@ -382,7 +349,7 @@
     window.addEventListener('resize', resize);
     resize();
 
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 32; i++) {
       petals.push({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -391,7 +358,7 @@
         vy: 0.7 + Math.random() * 1.1,
         rot: Math.random() * Math.PI * 2,
         vr: (Math.random() - 0.5) * 0.04,
-        color: Math.random() > 0.5 ? 'rgba(255,155,194,0.72)' : 'rgba(248,216,133,0.68)'
+        color: Math.random() > 0.5 ? 'rgba(255,155,194,0.75)' : 'rgba(248,216,133,0.7)'
       });
     }
 
@@ -411,9 +378,9 @@
       hearts.push({
         x: Math.random() * w * 0.86 + w * 0.07,
         y: h + 20,
-        size: Math.random() * 10 + 10,
+        size: Math.random() * 11 + 10,
         vy: 0.9 + Math.random() * 0.9,
-        alpha: 0.75
+        alpha: 0.8
       });
     }
 
@@ -427,71 +394,8 @@
       spawnHeartBurst(e.clientX, e.clientY);
     });
 
-    // موسيقى بيانو/أربيجيو هادئة محسّنة
-    let audioCtx, playing = false, timer, step = 0;
-
-    function playChordNote(freq, duration = 2.8, vol = 0.022) {
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const filter = audioCtx.createBiquadFilter();
-      const gain = audioCtx.createGain();
-
-      osc.type = 'triangle';
-      osc2.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1100, now);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(vol, now + 0.35);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      osc.connect(filter);
-      osc2.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(now);
-      osc2.start(now);
-      osc.stop(now + duration + 0.05);
-      osc2.stop(now + duration + 0.05);
-    }
-
-    document.getElementById('musicBtn').addEventListener('click', async function () {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') await audioCtx.resume();
-
-      if (!playing) {
-        playing = true;
-        this.textContent = '⏸ إيقاف الموسيقى';
-        const progression = [
-          [261.63, 329.63, 392.00, 493.88],
-          [220.00, 261.63, 329.63, 392.00],
-          [174.61, 220.00, 261.63, 349.23],
-          [196.00, 246.94, 293.66, 392.00]
-        ];
-
-        const tick = () => {
-          if (!playing) return;
-          const chord = progression[Math.floor(step / 4) % progression.length];
-          const note = chord[step % chord.length];
-          playChordNote(note, 2.8, step % 4 === 0 ? 0.032 : 0.02);
-          step++;
-          timer = setTimeout(tick, 620);
-        };
-        tick();
-      } else {
-        playing = false;
-        clearTimeout(timer);
-        this.textContent = '🎵 موسيقى هادئة';
-      }
-    });
-
     spawnHeartBurst();
-    setInterval(() => spawnHeartBurst(), 2300);
+    setInterval(() => spawnHeartBurst(), 2200);
 
     function drawHeart(x, y, s, alpha) {
       ctx.save();

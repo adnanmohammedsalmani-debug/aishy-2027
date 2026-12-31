@@ -12,7 +12,6 @@
       --gold: #f8d885;
       --gold-soft: #fff4d6;
       --rose: #ff9bc2;
-      --wine: #3b122c;
       --ink: #fff8fb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -126,7 +125,7 @@
       position: relative;
       min-height: 98px;
       max-width: 580px;
-      margin: 0 auto 16px;
+      margin: 0 auto 18px;
     }
     .poem {
       position: absolute;
@@ -150,7 +149,7 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 22px;
     }
     .btn {
       cursor: pointer;
@@ -172,12 +171,6 @@
       background: rgba(255, 155, 194, 0.16);
       color: #ffe8f1;
     }
-    .audio-status {
-      font-size: 0.86rem;
-      color: #f3cddb;
-      margin-bottom: 20px;
-      min-height: 22px;
-    }
 
     .notes {
       display: grid;
@@ -187,34 +180,40 @@
     }
     .wish-card {
       perspective: 900px;
-      min-height: 150px;
+      min-height: 155px;
       cursor: pointer;
     }
     .wish-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 150px;
+      min-height: 155px;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
     }
-    .wish-card.flipped .wish-inner { transform: rotateY(180deg); }
+    .wish-card.flipped .wish-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
     .wish-face {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       border-radius: 22px;
       padding: 16px 14px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 180, 210, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 180, 210, 0.32);
     }
     .wish-back {
       transform: rotateY(180deg);
-      background: linear-gradient(160deg, rgba(84, 24, 74, 0.9), rgba(22, 10, 35, 0.95));
+      -webkit-transform: rotateY(180deg);
+      background: linear-gradient(160deg, rgba(84, 24, 74, 0.94), rgba(22, 10, 35, 0.97));
       color: #fff6fa;
       line-height: 1.75;
       font-size: 0.95rem;
@@ -236,11 +235,6 @@
   <div class="halo"></div>
   <canvas id="loveSky"></canvas>
 
-  <!-- ضع ملف music.mp3 بجانب index.html في GitHub لتشغيل الموسيقى الرومانسية الحقيقية -->
-  <audio id="bgMusic" loop preload="metadata">
-    <source src="./music.mp3" type="audio/mpeg" />
-  </audio>
-
   <main class="card-shell">
     <div class="tag">♥ ليلة حب وعام جديد ♥</div>
     <div class="year">2027</div>
@@ -258,9 +252,8 @@
 
     <div class="controls">
       <button class="btn btn-gold" id="burstBtn">🎆 ألعاب نارية لعيوشي</button>
-      <button class="btn btn-rose" id="musicBtn">🎵 تشغيل الموسيقى الرومانسية</button>
+      <button class="btn btn-rose" id="musicBtn">🎵 موسيقى هادئة</button>
     </div>
-    <div class="audio-status" id="audioStatus">ارفع ملف music.mp3 داخل المستودع لتشغيل المقطوعة تلقائياً.</div>
 
     <section class="notes">
       <div class="wish-card" onclick="this.classList.toggle('flipped')">
@@ -315,26 +308,65 @@
       poems[idx].classList.add('active');
     }, 4800);
 
-    const audio = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-    const audioStatus = document.getElementById('audioStatus');
-    let isPlaying = false;
+    // موسيقى بيانو/أربيجيو هادئة داخلية بدون ملفات خارجية
+    let audioCtx, playing = false, timer, step = 0;
 
-    musicBtn.addEventListener('click', async () => {
-      if (!isPlaying) {
-        try {
-          await audio.play();
-          isPlaying = true;
-          musicBtn.textContent = '⏸ إيقاف الموسيقى';
-          audioStatus.textContent = 'الموسيقى الرومانسية قيد التشغيل ♥';
-        } catch {
-          audioStatus.textContent = 'لم يتم العثور على music.mp3 — ارفعه بجانب index.html في المستودع.';
-        }
+    function playNote(freq, duration = 2.6, vol = 0.045) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc2.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + duration + 0.05);
+      osc2.stop(now + duration + 0.05);
+    }
+
+    document.getElementById('musicBtn').addEventListener('click', async function () {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+
+      if (!playing) {
+        playing = true;
+        this.textContent = '⏸ إيقاف الموسيقى';
+        const progression = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 349.23],
+          [196.00, 246.94, 293.66, 392.00]
+        ];
+        const tick = () => {
+          if (!playing) return;
+          const chord = progression[Math.floor(step / 4) % progression.length];
+          const note = chord[step % chord.length];
+          playNote(note, 2.5, step % 4 === 0 ? 0.065 : 0.042);
+          step++;
+          timer = setTimeout(tick, 560);
+        };
+        tick();
       } else {
-        audio.pause();
-        isPlaying = false;
-        musicBtn.textContent = '🎵 تشغيل الموسيقى الرومانسية';
-        audioStatus.textContent = 'تم إيقاف الموسيقى مؤقتاً.';
+        playing = false;
+        clearTimeout(timer);
+        this.textContent = '🎵 موسيقى هادئة';
       }
     });
 
